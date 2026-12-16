@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>phainon.loc.cc · 小白的自留地</title>
+  <meta name="description" content="phainon.loc.cc — 一个简单的小主页。">
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#5b6577; --blue:#4f7cff; --gold:#c9a227; --paper:#f7f9ff; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(79,124,255,.18), transparent 34rem),
+        radial-gradient(circle at 90% 90%, rgba(201,162,39,.16), transparent 30rem),
+        var(--paper);
+    }
+    main {
+      width: min(680px, 100%); padding: clamp(28px, 6vw, 56px);
+      background: rgba(255,255,255,.82); border: 1px solid rgba(23,32,51,.08);
+      border-radius: 28px; box-shadow: 0 24px 70px rgba(23,32,51,.10); backdrop-filter: blur(14px);
+    }
+    .eyebrow { letter-spacing: .18em; text-transform: uppercase; color: var(--blue); font-size: 12px; font-weight: 700; }
+    h1 { margin: 14px 0 10px; font-size: clamp(38px, 9vw, 68px); line-height: 1.02; letter-spacing: -.04em; }
+    h1 span { color: var(--blue); }
+    p { margin: 0; color: var(--muted); font-size: clamp(16px, 4vw, 19px); line-height: 1.8; }
+    .line { width: 72px; height: 4px; margin: 28px 0; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--gold)); }
+    .status { display: inline-flex; align-items: center; gap: 9px; padding: 9px 13px; border-radius: 999px; background: #eef3ff; color: #3157b7; font-size: 14px; font-weight: 650; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #2fbf71; box-shadow: 0 0 0 5px rgba(47,191,113,.14); }
+    footer { margin-top: 34px; color: #8a93a5; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">A small corner of the internet</div>
+    <h1>phainon<span>.loc.cc</span></h1>
+    <p>小白的自留地。这里先放一个简单主页，证明这个域名正在被认真使用；以后想做个人主页、项目展示或小工具，再慢慢往里添。</p>
+    <div class="line"></div>
+    <div class="status"><span class="dot"></span>站点在线</div>
+    <footer>Built with Muse · Hosted on GitHub Pages</footer>
+  </main>
+</body>
+</html>
