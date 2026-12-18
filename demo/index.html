@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>phainon.loc.cc · Demo 合集</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#2a313c;--text:#e8ecf1;--muted:#9aa7b4;--gold:#d4a94e;--accent:#7cc7ff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1c2a3a 0,var(--bg) 55%);color:var(--text);min-height:100vh}
+  main{max-width:880px;margin:0 auto;padding:56px 20px 72px}
+  .kicker{letter-spacing:.28em;font-size:12px;color:var(--gold);text-transform:uppercase}
+  h1{font-family:Georgia,"Noto Serif SC",serif;font-size:42px;margin:14px 0 10px;font-weight:600}
+  .sub{color:var(--muted);line-height:1.7;max-width:620px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:36px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h2{margin:0 0 8px;font-size:18px}
+  .card p{color:var(--muted);line-height:1.65;font-size:14px;margin:0}
+  .tag{display:inline-block;font-size:12px;color:var(--accent);border:1px solid #2c4356;border-radius:999px;padding:2px 10px;margin-bottom:12px}
+  .timer{font-family:Georgia,serif;font-size:56px;text-align:center;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+  .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  button{background:#21262d;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;font-size:14px}
+  button:hover{border-color:var(--gold)}
+  button.primary{background:var(--gold);color:#14100a;border-color:var(--gold);font-weight:600}
+  .swatches{display:flex;gap:8px;margin-top:14px}
+  .sw{flex:1;height:44px;border-radius:10px;cursor:pointer;border:1px solid rgba(255,255,255,.12)}
+  .hint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px;min-height:16px}
+  footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:20px;line-height:1.8}
+  code{background:#21262d;padding:2px 7px;border-radius:6px;font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">phainon.loc.cc</div>
+  <h1>小白的自留地 · Demo 合集</h1>
+  <p class="sub">这里放以后做的小工具和小页面。每个 demo 一个文件夹，地址就是 <code>phainon.loc.cc/文件夹名/</code>，纯静态、打开就能用。</p>
+
+  <div class="grid">
+    <section class="card">
+      <span class="tag">Demo 01 · 可用</span>
+      <h2>答题计时器</h2>
+      <p>模拟面试练口径用：选时长，开始计时，到点提醒。先讲结论，再展开。</p>
+      <div class="timer" id="t">03:00</div>
+      <div class="row">
+        <button onclick="setTime(120)">2 分钟</button>
+        <button onclick="setTime(180)">3 分钟</button>
+        <button onclick="setTime(300)">5 分钟</button>
+      </div>
+      <div class="row">
+        <button class="primary" id="startBtn" onclick="toggle()">开始</button>
+        <button onclick="reset()">重置</button>
+      </div>
+      <div class="hint" id="hint"></div>
+    </section>
+
+    <section class="card">
+      <span class="tag">Demo 02 · 可用</span>
+      <h2>配色速查</h2>
+      <p>做页面、详情页时随手取色。点任意色块复制色值。</p>
+      <div class="swatches" id="sw"></div>
+      <div class="hint" id="swHint">点色块复制</div>
+      <div class="row"><button onclick="shuffle()">换一组</button></div>
+    </section>
+
+    <section class="card">
+      <span class="tag">待添</span>
+      <h2>下一个 demo 放这</h2>
+      <p>想做的小工具、作品展示、公众号文章的演示页，都可以往这里加。发我想法，我做好放上来。</p>
+    </section>
+  </div>
+
+  <footer>静态站 · GitHub Pages 托管 · HTTPS 已开启<br>新 demo 部署方式：仓库里新建文件夹放入 index.html，访问 phainon.loc.cc/文件夹名/ 即可。</footer>
+</main>
+<script>
+let total=180,left=180,timer=null;
+const tEl=document.getElementById('t'),hint=document.getElementById('hint'),btn=document.getElementById('startBtn');
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function render(){tEl.textContent=fmt(left)}
+function setTime(s){total=left=s;stop();render();hint.textContent=''}
+function stop(){clearInterval(timer);timer=null;btn.textContent='开始'}
+function toggle(){
+  if(timer){stop();return}
+  if(left<=0)left=total;
+  btn.textContent='暂停';hint.textContent='';
+  timer=setInterval(()=>{left--;render();if(left<=0){stop();hint.textContent='时间到，收尾讲结论。';try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}},1000);
+}
+function reset(){left=total;stop();render();hint.textContent=''}
+render();
+
+const palettes=[['#0d1117','#d4a94e','#7cc7ff','#e8ecf1'],['#f6f1e7','#b5542d','#2e5339','#222222'],['#101828','#f79009','#12b76a','#eaecf0'],['#1a1b2e','#e94560','#f5f5f5','#0f3460']];
+let pi=0;
+function draw(){
+  const box=document.getElementById('sw');box.innerHTML='';
+  palettes[pi].forEach(c=>{
+    const d=document.createElement('div');d.className='sw';d.style.background=c;d.title=c;
+    d.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(c);document.getElementById('swHint').textContent='已复制 '+c};
+    box.appendChild(d);
+  });
+}
+function shuffle(){pi=(pi+1)%palettes.length;draw()}
+draw();
+</script>
+</body>
+</html>
